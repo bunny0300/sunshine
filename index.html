@@ -1,0 +1,755 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sunshine ☀️</title>
+  <!-- Music: replace the file/link if you want -->
+  <link rel="preconnect" href="https://cdn.pixabay.com" crossorigin>
+  <style>
+    :root{
+      --bg1:#ffd1e6;
+      --bg2:#ffb3d9;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --pink:#ff3d8d;
+      --pink2:#ff6aa8;
+      --shadow: 0 18px 60px rgba(0,0,0,.18);
+      --radius: 28px;
+    }*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, #ffffff55, transparent 55%),
+    radial-gradient(900px 500px at 90% 30%, #ffffff40, transparent 60%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  overflow:hidden;
+}
+
+/* floating hearts */
+.float{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.55;
+  filter: blur(.2px);
+}
+.float span{
+  position:absolute;
+  font-size:22px;
+  animation: rise linear infinite;
+  transform: translateY(110vh);
+}
+@keyframes rise{
+  to{ transform: translateY(-130vh) rotate(12deg); opacity:0; }
+}
+
+.app{
+  width:min(920px, 92vw);
+  padding:18px;
+}
+
+.card{
+  background:var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffffaa;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  position:relative;
+  overflow:hidden;
+}
+
+.badge{
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 14px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid #00000010;
+  box-shadow: 0 10px 22px rgba(0,0,0,.08);
+  font-weight:700;
+  color:#444;
+  margin-bottom:14px;
+}
+
+.title{
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height:1.08;
+  margin: 6px 0 10px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+  color:#1f1f1f;
+}
+
+.title .pink{ color: var(--pink); }
+
+.sub{
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height:1.55;
+  margin: 0 0 18px;
+  color:#333;
+  opacity:.95;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:18px;
+  align-items:center;
+}
+
+@media (max-width: 820px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+.art{
+  background: linear-gradient(135deg, #ffffffb0, #ffffff40);
+  border:1px solid #ffffffaa;
+  border-radius: 24px;
+  padding:18px;
+  position:relative;
+  min-height: 240px;
+  overflow:hidden;
+}
+
+.teddy{
+  position:absolute;
+  inset:auto 14px 10px auto;
+  width: 160px;
+  height: 160px;
+  display:grid;
+  place-items:center;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffe3ef 55%, #ffd1e6 85%);
+  border: 1px solid #ffffffaa;
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+@keyframes bob{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+
+.teddy span{ font-size: 78px; }
+
+.roses{
+  position:absolute;
+  left: 14px;
+  bottom: 10px;
+  display:flex;
+  gap:10px;
+  opacity:.9;
+}
+.roses span{ font-size: 34px; filter: drop-shadow(0 10px 14px rgba(0,0,0,.10)); }
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top: 14px;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  font-family: inherit;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  box-shadow: 0 14px 26px rgba(0,0,0,.12);
+  transition: transform .12s ease, box-shadow .12s ease;
+  user-select:none;
+}
+
+.btn:active{ transform: translateY(2px) scale(.99); box-shadow: 0 10px 18px rgba(0,0,0,.10); }
+
+.primary{
+  background: linear-gradient(135deg, var(--pink), var(--pink2));
+  color:white;
+}
+
+.ghost{
+  background: #ffffffd9;
+  border:1px solid #00000012;
+  color:#333;
+}
+
+.danger{
+  background: #fff;
+  border:1px solid #ff2d6a40;
+  color:#ff2d6a;
+}
+
+.small{
+  font-size: 14px;
+  font-weight:800;
+  opacity:.9;
+}
+
+.page{ display:none; }
+.page.active{ display:block; animation: pop .22s ease-out; }
+@keyframes pop{ from{ transform: translateY(8px); opacity:.0; } to{ transform: translateY(0); opacity:1; } }
+
+.pill{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background:#fff;
+  border:1px solid #00000010;
+  font-weight: 900;
+  color:#444;
+  margin-top: 8px;
+}
+
+.footer{
+  margin-top: 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.dots{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  opacity:.9;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  background:#ffffff;
+  border:1px solid #00000014;
+  box-shadow: 0 10px 20px rgba(0,0,0,.08);
+}
+.dot.on{ background: var(--pink); border-color: #ff2d6a40; }
+
+/* modal */
+.modalWrap{
+  position:fixed;
+  inset:0;
+  display:none;
+  place-items:center;
+  background: rgba(0,0,0,.35);
+  padding: 18px;
+  z-index: 50;
+}
+.modalWrap.show{ display:grid; }
+.modal{
+  width:min(680px, 96vw);
+  background: #fff;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.30);
+  border:1px solid #00000010;
+  animation: pop .2s ease-out;
+  position:relative;
+  overflow:hidden;
+}
+.modal h3{
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 950;
+}
+.modal p{
+  margin: 0;
+  line-height: 1.55;
+  font-size: 16px;
+  opacity:.95;
+}
+.modal .close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:42px;
+  height:42px;
+  border-radius: 16px;
+  background:#fff;
+  border:1px solid #00000010;
+  box-shadow: 0 12px 24px rgba(0,0,0,.10);
+  font-size:18px;
+  font-weight:900;
+}
+
+/* cute divider */
+.divider{
+  height:1px;
+  background: linear-gradient(90deg, transparent, #00000018, transparent);
+  margin: 14px 0;
+}
+
+/* subtle corner sparkles */
+.spark{
+  position:absolute;
+  right:-30px;
+  top:-30px;
+  width: 160px;
+  height: 160px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff, transparent 55%);
+  opacity:.65;
+}
+
+.muted{ opacity:.75; }
+
+  </style>
+</head>
+<body>  <div class="float" aria-hidden="true" id="float"></div>  <div class="app">
+    <div class="card">
+      <div class="spark" aria-hidden="true"></div><!-- PAGE 1 -->
+  <section class="page active" id="p1">
+    <div class="grid">
+      <div>
+        <div class="badge">☀️ <span>For Sunshine</span> <span class="muted">(open slowly)</span></div>
+        <h1 class="title">Hey <span class="pink">Sunshine</span>…</h1>
+        <p class="sub">
+          I wanted to ask you something… and also tell you something.
+          <br/>Please don’t laugh (okay you can laugh a little) 😭
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" onclick="next()">Next <span aria-hidden="true">💗</span></button>
+          <button class="btn ghost" onclick="peek()">Wait… what is this? <span aria-hidden="true">👀</span></button>
+          <button class="btn ghost" onclick="toggleMusic()" id="musicBtn">Play music 🎵</button>
+        </div>
+
+        <div class="footer">
+          <div class="dots" id="dots"></div>
+          <div class="pill">Made with too much courage 😌💗</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🧸</span></div>
+        <div class="roses"><span>🌹</span><span>🌹</span><span>🌹</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">Cute mode: ON</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">
+            If you’re reading this… I’m already blushing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="p2">
+    <div class="grid">
+      <div>
+        <div class="badge">🌹 <span>Rose Day</span></div>
+        <h2 class="title">Okay so…</h2>
+        <p class="sub">
+          Today is <b>Rose Day</b> 🌹
+          <br/>And we’re not offline… so I can’t give you a real rose.
+          <br/>But still—<b>Happy Rose Day</b>, Sunshine ☀️
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" onclick="next()">Next <span aria-hidden="true">💗</span></button>
+          <button class="btn ghost" onclick="back()">Back <span aria-hidden="true">💔</span></button>
+        </div>
+
+        <div class="footer">
+          <div class="dots" id="dots2"></div>
+          <div class="pill">A virtual rose for a real cutie 🌹</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🐻‍❄️</span></div>
+        <div class="roses"><span>🌹</span><span>🌸</span><span>🌹</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">*hands you a rose*</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">Don’t say no to the rose. It’s illegal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="p3">
+    <div class="grid">
+      <div>
+        <div class="badge">💌 <span>Something I really mean</span></div>
+        <h2 class="title">I need you to know this.</h2>
+        <p class="sub">
+          This year boards are happening… so I couldn’t do something bigger.
+          <br/>But I still wanted you to know something:
+          <br/><br/>
+          <b>You are really important to me.</b>
+          <br/><br/>
+          And I really love you.
+          <br/><br/>
+          You’re beautiful… not like girls in movies or modelling.
+          <br/>
+          You’re beautiful in a way that my heart aches every time I see you.
+          <br/>
+          I fall for you harder.
+          <br/><br/>
+          You’re the kind of beautiful whose presence feels like warmth.
+          <br/>
+          Your laugh makes other people smile too.
+          <br/>
+          You’re just… too special, Sunshine ❤️
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" onclick="next()">Next <span aria-hidden="true">💗</span></button>
+          <button class="btn ghost" onclick="back()">Back <span aria-hidden="true">💔</span></button>
+        </div>
+
+        <div class="footer">
+          <div class="dots" id="dots3"></div>
+          <div class="pill">I mean every word.</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🧸</span></div>
+        <div class="roses"><span>✨</span><span>💗</span><span>✨</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">If you smile right now… I win 😭</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">(I’m not crying. You’re crying.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" id="p4">
+    <div class="grid">
+      <div>
+        <div class="badge">🫶 <span>Valentine Week</span></div>
+        <h2 class="title">Also…</h2>
+        <p class="sub">
+          About this Valentine week…
+          <br/>
+          I don’t need to rely on a stupid week to express my love for you.
+          <br/><br/>
+          I’ll express it every time I get a chance.
+          <br/>
+          Because you deserve it.
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" onclick="next()">Next <span aria-hidden="true">💗</span></button>
+          <button class="btn ghost" onclick="back()">Back <span aria-hidden="true">💔</span></button>
+        </div>
+
+        <div class="footer">
+          <div class="dots" id="dots4"></div>
+          <div class="pill">No special day needed ☀️</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🐰</span></div>
+        <div class="roses"><span>💞</span><span>🌹</span><span>💞</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">Every day = Sunshine day</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">Yes, I’m cheesy. Don’t judge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page" id="p5">
+    <div class="grid">
+      <div>
+        <div class="badge">🥺 <span>The question</span></div>
+        <h2 class="title">Ahem…</h2>
+        <p class="sub">
+          I just want to say:
+          <br/><br/>
+          <b>I really love you, Sunshine.</b>
+          <br/>
+          I know you are not mine… but still.
+          <br/><br/>
+          <span class="muted">(me on my knees)</span>
+          <br/><br/>
+          Will you be my Valentine…
+          <br/>
+          <b>for the rest of our lives?</b>
+          <br/>
+          Please, my love ❤️
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" onclick="yes()">Yes 🥺💗</button>
+          <button class="btn danger" onclick="no()">No 😔</button>
+          <button class="btn ghost" onclick="back()">Back <span aria-hidden="true">💔</span></button>
+        </div>
+
+        <div class="footer">
+          <div class="dots" id="dots5"></div>
+          <div class="pill">Please don’t break my heart 😭</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🧸</span></div>
+        <div class="roses"><span>💘</span><span>💗</span><span>💘</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">Heart: racing</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">If you say yes, I might faint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YES PAGE -->
+  <section class="page" id="py">
+    <div class="grid">
+      <div>
+        <div class="badge">💗 <span>SHE SAID YES</span></div>
+        <h2 class="title">AAAAAA 😭💗</h2>
+        <p class="sub">
+          Thank youuu honey 🥺☀️
+          <br/>
+          You just made me the happiest person.
+          <br/><br/>
+          <b>"And I think they call this love"</b> 😭💗
+          <br/><br/>
+          Happy Valentine’s, Sunshine.
+          <br/>
+          I love you.
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" onclick="confetti()">Press for more love <span aria-hidden="true">💗</span></button>
+          <button class="btn ghost" onclick="restart()">Replay <span aria-hidden="true">🔁</span></button>
+        </div>
+
+        <div class="footer">
+          <div class="pill">Officially yours 😌💗</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🐻</span></div>
+        <div class="roses"><span>🎀</span><span>💗</span><span>🎀</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">I’m smiling like an idiot</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">Okay now come here 😭</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NO PAGE -->
+  <section class="page" id="pn">
+    <div class="grid">
+      <div>
+        <div class="badge">💔 <span>It’s okay</span></div>
+        <h2 class="title">Okay…</h2>
+        <p class="sub">
+          It’s okay honey 😋
+          <br/>
+          I’ll still love you.
+          <br/><br/>
+          <b>"Until I make you mine"</b> 😌
+          <br/><br/>
+          And I’ll still be proud of you.
+          <br/>
+          Always.
+        </p>
+
+        <div class="actions">
+          <button class="btn ghost" onclick="restart()">Replay <span aria-hidden="true">🔁</span></button>
+        </div>
+
+        <div class="footer">
+          <div class="pill">No pressure. Only love ☀️</div>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="teddy"><span>🧸</span></div>
+        <div class="roses"><span>💔</span><span>🌙</span><span>💗</span></div>
+        <div style="padding-right:190px;">
+          <div class="pill">Still sending you warmth</div>
+          <div class="divider"></div>
+          <p class="sub" style="margin:0;">(And a tiny hug.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+  </div>  <!-- MODAL -->  <div class="modalWrap" id="modalWrap" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="close" onclick="closeModal()">✕</button>
+      <h3 id="modalTitle">Hi ☀️</h3>
+      <p id="modalText">This is a small little website made with feelings.</p>
+      <div class="divider"></div>
+      <div class="actions">
+        <button class="btn primary" onclick="closeModal()">Okay <span aria-hidden="true">💗</span></button>
+      </div>
+    </div>
+  </div>  <script>
+    // ===== MUSIC (autoplay is blocked on most phones, so user must tap Play) =====
+    // You can replace this link with ANY mp3 URL you like.
+    // This one is a soft romantic instrumental from Pixabay.
+    const music = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c1b4a7d65.mp3?filename=romantic-ambient-110397.mp3");
+    music.loop = true;
+    music.volume = 0.55;
+
+    function toggleMusic(){
+      const btn = document.getElementById("musicBtn");
+      if(!btn) return;
+
+      if(music.paused){
+        music.play().then(()=>{
+          btn.textContent = "Pause music ⏸️";
+        }).catch(()=>{
+          // If blocked, show a gentle message
+          modalTitle.textContent = "One tiny thing 😭";
+          modalText.textContent = "Your browser blocked autoplay. Tap the music button again, or try opening in Chrome.";
+          modalWrap.classList.add("show");
+        });
+      }else{
+        music.pause();
+        btn.textContent = "Play music 🎵";
+      }
+    }
+
+    // Pages
+    const pages = ["p1","p2","p3","p4","p5","py","pn"].map(id=>document.getElementById(id));
+    let step = 0; // 0..4
+
+    // Dots
+    function renderDots(){
+      const ids = ["dots","dots2","dots3","dots4","dots5"];
+      ids.forEach((id, i)=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.innerHTML = "";
+        for(let d=0; d<5; d++){
+          const dot = document.createElement("div");
+          dot.className = "dot" + (d===step?" on":"");
+          el.appendChild(dot);
+        }
+      });
+    }
+
+    function showOnly(id){
+      pages.forEach(p=>p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      renderDots();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function next(){
+      step = Math.min(step+1, 4);
+      showOnly(["p1","p2","p3","p4","p5"][step]);
+    }
+
+    function back(){
+      step = Math.max(step-1, 0);
+      showOnly(["p1","p2","p3","p4","p5"][step]);
+    }
+
+    function yes(){
+      showOnly("py");
+      burst(26);
+    }
+
+    function no(){
+      showOnly("pn");
+      burst(10);
+    }
+
+    function restart(){
+      step = 0;
+      showOnly("p1");
+    }
+
+    // Modal
+    const modalWrap = document.getElementById("modalWrap");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+
+    function peek(){
+      modalTitle.textContent = "Okay listen 😭";
+      modalText.textContent = "This is a tiny love website. Please read it slowly and don’t bully me.";
+      modalWrap.classList.add("show");
+    }
+
+    function closeModal(){
+      modalWrap.classList.remove("show");
+    }
+
+    // Floating hearts background
+    const float = document.getElementById("float");
+    const icons = ["💗","💞","💘","💕","🌸","✨","☀️","🌹"];
+    for(let i=0;i<18;i++){
+      const s = document.createElement("span");
+      s.textContent = icons[Math.floor(Math.random()*icons.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.animationDuration = (7 + Math.random()*10) + "s";
+      s.style.animationDelay = (-Math.random()*12) + "s";
+      s.style.fontSize = (18 + Math.random()*18) + "px";
+      float.appendChild(s);
+    }
+
+    // Tiny confetti hearts
+    function burst(n=18){
+      for(let i=0;i<n;i++){
+        const h = document.createElement("span");
+        h.textContent = "💗";
+        h.style.position = "fixed";
+        h.style.left = (50 + (Math.random()*20-10)) + "vw";
+        h.style.top = (55 + (Math.random()*12-6)) + "vh";
+        h.style.fontSize = (14 + Math.random()*18) + "px";
+        h.style.zIndex = 60;
+        h.style.pointerEvents = "none";
+        const dx = (Math.random()*2-1) * 220;
+        const dy = (-120 - Math.random()*220);
+        const rot = (Math.random()*2-1) * 40;
+        h.animate([
+          { transform:`translate(0,0) rotate(0deg)`, opacity:1 },
+          { transform:`translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity:0 }
+        ], { duration: 900 + Math.random()*600, easing:"cubic-bezier(.2,.8,.2,1)" });
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(), 1600);
+      }
+    }
+
+    function confetti(){
+      burst(40);
+    }
+
+    // init
+    renderDots();
+  </script></body>
+</html>
